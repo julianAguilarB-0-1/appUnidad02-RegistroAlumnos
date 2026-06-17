@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="fondoAcerca">#9C27B0</color>
+    <color name="fondoInicio">#03A9F4</color>
+    <color name="fondoAlumno">#4CAF50</color>
+    <color name="fondoLista">#FFC107</color>
+    <color name="fondoSalir">#FF0000</color>
+    <color name="fondoContenedor">#03A9F4</color>yy
 </resources>

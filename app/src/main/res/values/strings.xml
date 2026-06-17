@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">appUnidad02</string>
+    <string name="strInicio">Inicio</string>
+    <string name="strAcerca">Acerca</string>
+    <string name="strAlumno">Alumno</string>
+    <string name="strLista">Listado</string>
+    <string name="strSalir">Salir</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
