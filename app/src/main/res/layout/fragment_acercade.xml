@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -7,19 +7,152 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/fondoAcerca">
+        android:layout_height="wrap_content"
+        android:background="@color/fondoAcerca"
+        android:orientation="vertical"
+        android:paddingBottom="80dp"
+        android:padding="10sp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/strAcerca"
             android:textSize="30sp"
-            android:textColor="@color/white"
+            android:textColor="@color/black"
             android:textStyle="bold"
             android:padding="10sp"
-            android:textAlignment="center">
-        </TextView>
+            android:textAlignment="center" />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/blue"
+            android:paddingBottom="10sp">
+
+            <TextView
+                android:id="@+id/lblNombre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/strnombre"
+                android:textColor="@color/white"
+                android:textSize="25sp"
+                android:paddingLeft="10sp"
+                android:paddingTop="10sp" />
+
+            <TextView
+                android:id="@+id/lblMatricula"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/strmatricula"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:paddingLeft="10sp"
+                android:paddingTop="5sp"
+                android:layout_below="@id/lblNombre" />
+
+            <TextView
+                android:id="@+id/lblMateria"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/strcarrera"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:paddingLeft="15sp"
+                android:paddingTop="5sp"
+                android:layout_below="@id/lblMatricula" />
+
+            <ImageView
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_alignParentRight="true"
+                android:layout_marginRight="11sp"
+                android:layout_marginTop="11sp"
+                android:src="@drawable/outline_alumnos"
+                android:id="@+id/imgInfo"/>
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="10sp"
+            android:paddingLeft="10sp"
+            android:paddingRight="10sp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtMatricula"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/strmatricula"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:paddingBottom="10sp">
+            </TextView>
+
+            <TextView
+                android:id="@+id/txtNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/strnombre"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:paddingBottom="10sp">
+            </TextView>
+
+            <TextView
+                android:id="@+id/txtEspecialidad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/strcarrera"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:paddingBottom="10sp">
+            </TextView>
+
+            <TextView
+                android:id="@+id/txtDomicilio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/strdomicilio"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:paddingBottom="10sp">
+            </TextView>
+
+            <ImageView
+                android:id="@+id/imgFoto"
+                android:layout_width="150sp"
+                android:layout_height="158sp"
+                android:layout_gravity="center"
+                android:src="@drawable/outline_alumnos"
+                android:paddingBottom="10sp">
+            </ImageView>
+
+            <ImageView
+                android:id="@+id/imgQR"
+                android:layout_width="150sp"
+                android:layout_height="158sp"
+                android:layout_gravity="center"
+                android:src="@mipmap/qr"
+                android:paddingBottom="10sp">
+            </ImageView>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/strScanner"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textAlignment="center">
+            </TextView>
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="120sp">
+            </Space>
+
+        </LinearLayout>
+
     </LinearLayout>
 
-</FrameLayout>
+</ScrollView>

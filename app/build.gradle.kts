@@ -29,6 +29,7 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -39,9 +40,22 @@ dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
-    implementation(libs.androidx.core.ktx)
+    // implementation(libs.androidx.core.ktx)  <- ELIMINAR ESTA LÍNEA
     implementation(libs.material)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+    implementation("androidx.core:core-ktx:1.17.0")
+    implementation("androidx.core:core:1.17.0")
+
+    //nuevas
+    implementation("com.google.code.gson:gson:2.13.1")
+// para convertir objeto en json
+    implementation("com.google.zxing:core:3.5.3")
+// para generar qr
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
+//realizar la imagen
 }

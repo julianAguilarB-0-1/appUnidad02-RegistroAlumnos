@@ -5,28 +5,28 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+import android.widget.Toast
+import com.bumptech.glide.Glide
+import com.example.appunidad02.ADO.Alumno
+import com.google.gson.Gson
+import com.google.zxing.BarcodeFormat
+import com.journeyapps.barcodescanner.BarcodeEncoder
 
-/**
- * A simple [Fragment] subclass.
- * Use the [AcercadeFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class AcercadeFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
+    private lateinit var  txtMatricula : TextView
+    private lateinit var txtNombre: TextView
+    private lateinit var txtDomicilio: TextView
+    private lateinit var txtEspecialidad : TextView
+    private lateinit var imgQr : ImageView
+    private lateinit var imgFoto : ImageView
+    private lateinit var imgInfo : ImageView
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
     }
 
     override fun onCreateView(
@@ -34,26 +34,59 @@ class AcercadeFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_acercade, container, false)
+        val view = inflater.inflate(R.layout.fragment_acercade, container, false)
+        iniciarComponentes(view)
+        cargarDatos()
+
+        return view
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment AcercadeFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            AcercadeFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
+    fun iniciarComponentes(view: View){
+        txtMatricula=view.findViewById<TextView>(R.id.txtMatricula)
+        txtNombre=view.findViewById<TextView>(R.id.txtNombre)
+        txtEspecialidad=view.findViewById<TextView>(R.id.txtEspecialidad)
+        txtDomicilio=view.findViewById<TextView>(R.id.txtDomicilio)
+        imgFoto=view.findViewById<ImageView>(R.id.imgFoto)
+        imgQr=view.findViewById<ImageView>(R.id.imgQR)
+        imgInfo=view.findViewById<ImageView>(R.id.imgInfo)
+
     }
+
+    fun cargarDatos(){
+        try{
+            val yo = Alumno().apply{
+                matricula = resources.getString(R.string.strmatricula)
+                nombre =resources.getString(R.string.strnombre)
+                domicilio =resources.getString(R.string.strdomicilio)
+                especialidad =resources.getString(R.string.strcarrera)
+                foto =resources.getString(R.string.strIMG)
+            }
+            txtMatricula.text="Matricula: ${yo.matricula}"
+            txtNombre.text="Nombre: ${yo.nombre}"
+            txtEspecialidad.text="Especialidad: ${yo.especialidad}"
+            txtDomicilio.text="Domicilio: ${yo.domicilio}"
+            //cargar foto de url
+            Glide.with(requireContext())
+                .load(yo.foto)
+                .into(imgFoto)
+
+            Glide.with(requireContext())
+                .load(yo.foto)
+                .into(imgInfo)
+
+            //convertir objeto a json
+            val gson = Gson()
+            val jsonString = gson.toJson(yo)
+            //realizar el obj en una imagen qr
+            val barcodeEncoder = BarcodeEncoder()
+            val bitmap = barcodeEncoder.encodeBitmap(jsonString, BarcodeFormat.QR_CODE, 1000, 1000)
+            imgQr.setImageBitmap(bitmap)
+
+        } catch(e: Exception){
+            e.printStackTrace()
+            Toast.makeText(context,"Error generando QR", Toast.LENGTH_SHORT).show()
+        }
+
+    }
+
 }
