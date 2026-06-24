@@ -67,7 +67,7 @@
                 android:layout_alignParentRight="true"
                 android:layout_marginRight="11sp"
                 android:layout_marginTop="11sp"
-                android:src="@drawable/outline_alumnos"
+                android:src="@mipmap/foto"
                 android:id="@+id/imgInfo"/>
         </RelativeLayout>
 

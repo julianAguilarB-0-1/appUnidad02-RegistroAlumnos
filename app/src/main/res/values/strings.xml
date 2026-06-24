@@ -1,4 +1,6 @@
 <resources>
+
+    <!--Menu-->
     <string name="app_name">appUnidad02</string>
     <string name="strInicio">Inicio</string>
     <string name="strAcerca">Acerca</string>
@@ -7,13 +9,17 @@
     <string name="strSalir">Salir</string>
 
 
+    <!--Acerca de-->
     <string name="strnombre">Julián Aguilar</string>
     <string name="strmatricula">2023030573</string>
     <string name="strcarrera">Tecnologias de la Infomacion</string>
-    <string name="strdomicilio">Avenida Joaquin Escobar #9401</string>
+    <string name="strdomicilio">Calle Infantino</string>
     <string name="strScanner">Leer Código QR</string>
-
-
     <string name="strIMG">https://gitlab.com/uploads/-/system/user/avatar/30030618/avatar.png?width=800</string>
+
+    <!-- Inicio de -->
+    <string name="strIniciaScaner">Presione el botón para iniciar el lector de códigos QR</string>
+    <string name="strTuInformacion">Escanee la informacion</string>
+    <string name="strqr">Escanear Código QR</string>
 
 </resources>
