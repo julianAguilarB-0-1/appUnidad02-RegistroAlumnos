@@ -22,4 +22,16 @@
     <string name="strTuInformacion">Escanee la informacion</string>
     <string name="strqr">Escanear Código QR</string>
 
+    <!-- Alumno-->
+    <string name="strGuardar">Guardar</string>
+    <string name="strLimpiar">Limpiar</string>
+    <string name="strCerrar">Cerrar</string>
+    <string name="strBuscar">Buscar</string>
+    <string-array name="strEspecialidades">
+        <item>Tecnologias de la Informacion</item>
+        <item>Biotecnologia</item>
+        <item>Mecatronica</item>
+        <item>Otra</item>
+    </string-array>
+
 </resources>

@@ -47,7 +47,7 @@
             android:layout_width="80dp"
             android:layout_height="80dp"
             android:layout_alignParentEnd="true"
-            android:src="@mipmap/foto" />
+            android:src="@mipmap/yo" />
     </RelativeLayout>
     <!-- Tarjeta principal -->
     <androidx.cardview.widget.CardView

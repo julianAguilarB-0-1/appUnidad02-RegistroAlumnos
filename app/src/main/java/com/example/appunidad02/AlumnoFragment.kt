@@ -5,28 +5,30 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.ImageView
+import android.widget.Spinner
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.textfield.TextInputEditText
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [AlumnoFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class AlumnoFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
+
+    private lateinit var imgAlumno : ImageView
+    private lateinit var imgQR : ImageView
+    private lateinit var edtMatricula : TextInputEditText
+    private lateinit var btnBuscar : MaterialButton
+    private lateinit var edtNombre : TextInputEditText
+    private lateinit var edtDomicilio : TextInputEditText
+    private lateinit var spnEspecialidad: Spinner
+
+    private lateinit var btnGuardar : MaterialButton
+    private lateinit var btnLimpiar : MaterialButton
+    private lateinit var btnCerrar : MaterialButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
     }
 
     override fun onCreateView(
@@ -34,26 +36,73 @@ class AlumnoFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_alumno, container, false)
+        val view = inflater.inflate(R.layout.fragment_alumno, container, false)
+        iniciarComponentes(view)
+
+
+        return view
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment AlumnoFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            AlumnoFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
+    private fun iniciarComponentes(view : View){
+        imgAlumno =view.findViewById<ImageView>(R.id.imgAlumno)
+        imgQR =view.findViewById<ImageView>(R.id.imgQR)
+        edtMatricula=view.findViewById<TextInputEditText>(R.id.edtMatricula)
+        btnBuscar=view.findViewById<MaterialButton>(R.id.btnBuscar)
+        edtNombre =view.findViewById<TextInputEditText>(R.id.edtNombre)
+        edtDomicilio =view.findViewById<TextInputEditText>(R.id.edtDomicilio)
+        spnEspecialidad= view.findViewById<Spinner>(R.id.spnEspecialidad)
+
+        btnGuardar =view.findViewById<MaterialButton>(R.id.btnGuardar)
+        btnLimpiar =view.findViewById<MaterialButton>(R.id.btnCerrar)
+        btnCerrar =view.findViewById<MaterialButton>(R.id.btnCancelar)
+
+        // Llenar Spinner
+        val adapter = ArrayAdapter.createFromResource(
+            requireContext(),
+            R.array.strEspecialidades,
+            android.R.layout.simple_spinner_item
+        )
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spnEspecialidad.adapter = adapter
+
+        btnGuardar.setOnClickListener { validarGuardar() }
+        btnLimpiar.setOnClickListener { limpiarFormulario() }
+        botonCerrar()
     }
-}
+
+    private fun validarGuardar() {
+        if (edtMatricula.text.isNullOrEmpty() ||
+            edtNombre.text.isNullOrEmpty() ||
+            edtDomicilio.text.isNullOrEmpty()) {
+            Toast.makeText(context, "Todos los datos son requeridos", Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(context, "Datos guardados exitosamente", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+
+    private fun limpiarFormulario() {
+        edtMatricula.text = null
+        edtNombre.text = null
+        edtDomicilio.text = null
+        spnEspecialidad.setSelection(0)
+        Toast.makeText(context, "Formulario limpio", Toast.LENGTH_SHORT).show()
+    }
+
+
+    private fun botonCerrar() {
+        btnCerrar.setOnClickListener {
+            AlertDialog.Builder(requireContext())
+                .setTitle("APP")
+                .setMessage("¿Estas seguro que deseas salir? ")
+                .setPositiveButton("Aceptar") { _, _ ->
+                    requireActivity().finish()
+                }
+                .setNegativeButton("Cancelar") { dialog, _ ->
+                    dialog.dismiss()
+                }
+                .show()
+        }
+    }
+
+    }
