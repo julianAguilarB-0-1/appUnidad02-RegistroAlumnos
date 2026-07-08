@@ -34,4 +34,9 @@
         <item>Otra</item>
     </string-array>
 
+    <!--listas-->
+    <string name="strlstAlumno">Listado de Alumnos</string>
+    <string name="strBuscarA">Buscar Alumno</string>
+    <string name="strNuevoAlu">Agregar un nuevo alumno</string>
+
 </resources>
