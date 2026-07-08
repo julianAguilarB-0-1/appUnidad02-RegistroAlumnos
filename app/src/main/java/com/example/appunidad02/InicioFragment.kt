@@ -9,6 +9,7 @@ import android.widget.Button
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.example.appunidad02.ADO.Alumno
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.gson.Gson
 import com.journeyapps.barcodescanner.ScanOptions
 import com.journeyapps.barcodescanner.ScanContract
@@ -39,6 +40,7 @@ class InicioFragment : Fragment() {
         val view = inflater.inflate(R.layout.fragment_inicio, container, false)
         iniciarComponentes(view)
         eventosClick()
+
         return view
     }
 
@@ -95,6 +97,8 @@ class InicioFragment : Fragment() {
                 dialog, _ ->
             Toast.makeText(requireContext(),
                 "Todos los datos son correctos",Toast.LENGTH_SHORT).show()
+            irAlumnoFragment(alumno)
+
         }
         builer.setNegativeButton("No es correcto"){
                 dialog, _ ->
@@ -104,6 +108,44 @@ class InicioFragment : Fragment() {
         }
         val dialog = builer.create()
         dialog.show()
+    }
+
+
+    private fun irAlumnoFragment(alumno : Alumno){
+        val fragmentAlumno = AlumnoFragment()
+        val bundle = Bundle().apply{
+            putSerializable("miAlumno", alumno)
+        }
+        fragmentAlumno.arguments = bundle
+
+        val bottonNav =
+            requireActivity().findViewById<BottomNavigationView>(R.id.btnNavegador)
+
+        bottonNav.menu.findItem(R.id.btnAlumno).isChecked = true
+        parentFragmentManager.beginTransaction()
+            .replace(R.id.frmContenedor,fragmentAlumno)
+            .addToBackStack(null)
+            .commit()
+        Toast.makeText(requireContext(),
+            "Datos cargados en formulario",Toast.LENGTH_SHORT).show()
+    }
+
+    private fun mostrarInfo(jsonString : String){
+        try{
+            val gson = Gson()
+            val inforAlum = gson.fromJson(jsonString,Alumno::class.java)
+
+            if(!inforAlum.matricula.isNullOrEmpty()){
+                //confirMARINFOR(INFOALUMNO)
+                irAlumnoFragment(inforAlum)
+            }else{
+                Toast.makeText(requireContext(),
+                    "El codigo no tiene informacion",Toast.LENGTH_SHORT).show()
+            }
+        } catch(e : Exception){
+            Toast.makeText(requireContext(),
+                "Surgio un error",Toast.LENGTH_SHORT).show()
+        }
     }
 
 }

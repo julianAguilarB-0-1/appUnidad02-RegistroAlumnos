@@ -130,8 +130,8 @@
 
             <ImageView
                 android:id="@+id/imgQR"
-                android:layout_width="150sp"
-                android:layout_height="158sp"
+                android:layout_width="200sp"
+                android:layout_height="208sp"
                 android:layout_gravity="center"
                 android:src="@mipmap/qr"
                 android:paddingBottom="10sp">

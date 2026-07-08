@@ -6,7 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fondoInicio"
-    tools:context=".AcercadeFragment">
+    tools:context=".AcercadeFragment"
+    android:padding="10sp">
     <!-- Encabezado -->
     <RelativeLayout
         android:id="@+id/headerLayout"

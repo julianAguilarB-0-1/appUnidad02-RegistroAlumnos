@@ -4,7 +4,7 @@ import android.R
 import java.io.Serializable
 
 data class Alumno(
-    val id:Int =0,
+    var id:Int =0,
     var matricula: String ="",
     var nombre: String ="",
     var domicilio: String="",
