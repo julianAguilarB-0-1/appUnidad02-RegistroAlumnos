@@ -88,7 +88,7 @@
             style="?attr/searchViewStyle"/>
         <androidx.recyclerview.widget.RecyclerView
             android:layout_width="match_parent"
-            android:layout_height="420sp"
+            android:layout_height="385sp"
             android:id="@+id/recId"/>
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton

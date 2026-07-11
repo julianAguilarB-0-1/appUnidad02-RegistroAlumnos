@@ -5,12 +5,24 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.SearchView
+import android.widget.Toast
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.appunidad02.ADO.Alumno
+import com.example.appunidad02.ADO.AlumnoDB
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 class ListaFragment : Fragment() {
 
     private lateinit var btnAgregarAlumno: FloatingActionButton
+
+    private lateinit var adapter: DbAdapter
+    private lateinit var rcvLista: RecyclerView
+    private lateinit var listaAlumno: ArrayList<Alumno>
+    private lateinit var srv: SearchView
+    private lateinit var db: AlumnoDB
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,6 +45,29 @@ class ListaFragment : Fragment() {
 
     private fun iniciarComponentes(view: View){
         btnAgregarAlumno = view.findViewById(R.id.btnAgregarAlumno)
+
+        rcvLista = view.findViewById(R.id.recId)
+        srv = view.findViewById(R.id.srvAlumnos)
+        listaAlumno = ArrayList()
+        db = AlumnoDB(requireContext())
+
+        rcvLista.layoutManager = LinearLayoutManager(requireContext())
+        adapter = DbAdapter(requireContext(), listaAlumno)
+        rcvLista.adapter = adapter
+
+        cargarAlumnos()
+    }
+
+    private fun cargarAlumnos() {
+        db.openDataBase()
+        val alumnosDb = db.leerTodos()
+        val num: Int = alumnosDb.size
+        Toast.makeText(requireContext(), "Cantidad: $num ", Toast.LENGTH_SHORT).show()
+        //db.closeDatabase()
+
+        listaAlumno.clear()
+        listaAlumno.addAll(alumnosDb)
+        adapter.actualizarLista(listaAlumno)
     }
 
     private fun eventosClick(){

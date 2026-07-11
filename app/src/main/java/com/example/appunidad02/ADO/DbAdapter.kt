@@ -51,6 +51,7 @@ class DbAdapter(
         if (!alumno.foto.isNullOrEmpty()) {
             Glide.with(context)
                 .load(alumno.foto)
+                .circleCrop()
                 .placeholder(R.drawable.outline_alumnos)
                 .error(R.drawable.outline_alumnos)
                 .into(p0.imgAlumno)
