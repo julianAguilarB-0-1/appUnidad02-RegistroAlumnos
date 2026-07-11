@@ -64,7 +64,6 @@ class ListaFragment : Fragment() {
         val num: Int = alumnosDb.size
         Toast.makeText(requireContext(), "Cantidad: $num ", Toast.LENGTH_SHORT).show()
         //db.closeDatabase()
-
         listaAlumno.clear()
         listaAlumno.addAll(alumnosDb)
         adapter.actualizarLista(listaAlumno)
@@ -74,12 +73,10 @@ class ListaFragment : Fragment() {
         btnAgregarAlumno.setOnClickListener {
 
             val fragmentInicio = InicioFragment()
-
             val bottomNav =
                 requireActivity().findViewById<BottomNavigationView>(R.id.btnNavegador)
 
             bottomNav.menu.findItem(R.id.btnInicio).isChecked = true
-
             parentFragmentManager.beginTransaction()
                 .replace(R.id.frmContenedor, fragmentInicio)
                 .addToBackStack(null)

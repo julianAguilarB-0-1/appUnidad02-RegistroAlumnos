@@ -89,7 +89,8 @@
         <androidx.recyclerview.widget.RecyclerView
             android:layout_width="match_parent"
             android:layout_height="385sp"
-            android:id="@+id/recId"/>
+            android:id="@+id/recId">
+        </androidx.recyclerview.widget.RecyclerView>
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/btnAgregarAlumno"
@@ -101,6 +102,7 @@
             app:borderWidth="2sp"
             android:elevation="3sp"
             android:backgroundTint="@color/white"
-            android:contentDescription="@string/strNuevoAlu"/>
+            android:contentDescription="@string/strNuevoAlu">
+        </com.google.android.material.floatingactionbutton.FloatingActionButton>
     </LinearLayout>
 </FrameLayout>
