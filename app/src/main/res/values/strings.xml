@@ -12,7 +12,7 @@
     <!--Acerca de-->
     <string name="strnombre">Julián Aguilar</string>
     <string name="strmatricula">2023030573</string>
-    <string name="strcarrera">Biotecnologia</string>
+    <string name="strcarrera">Tecnologias de la Informacion</string>
     <string name="strdomicilio">Calle Infantino</string>
     <string name="strScanner">Leer Código QR</string>
     <string name="strIMG">https://gitlab.com/uploads/-/system/user/avatar/30030618/avatar.png?width=800</string>
