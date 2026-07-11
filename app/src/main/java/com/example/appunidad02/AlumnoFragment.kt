@@ -35,6 +35,8 @@ class AlumnoFragment : Fragment() {
     private lateinit var btnLimpiar : MaterialButton
     private lateinit var btnCerrar : MaterialButton
 
+    private var matriculaCargada: String? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
     }
@@ -73,10 +75,9 @@ class AlumnoFragment : Fragment() {
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spnEspecialidad.adapter = adapter
 
+        db = AlumnoDB(requireContext())
         eventosClicks()
         infoFromInicio()
-
-        db = AlumnoDB(requireContext())
     }
 
     private fun eventosClicks() {
@@ -107,8 +108,18 @@ class AlumnoFragment : Fragment() {
 
             val alumnoPrevio = db.buscarAlumno(alumno.matricula)
 
+            val esEdicionValida = alumnoPrevio.id > 0 && matriculaCargada == alumno.matricula
 
-            if (alumnoPrevio.id > 0) {
+            if (alumnoPrevio.id > 0 && !esEdicionValida) {
+                Toast.makeText(
+                    requireContext(),
+                    "Ya existe un alumno registrado con la matrícula ${alumno.matricula}",
+                    Toast.LENGTH_LONG
+                ).show()
+                return@setOnClickListener
+            }
+
+            if (esEdicionValida) {
 
                 alumno.id = alumnoPrevio.id
 
@@ -130,6 +141,8 @@ class AlumnoFragment : Fragment() {
                     Toast.LENGTH_SHORT
                 ).show()
             }
+
+            matriculaCargada = alumno.matricula
         }
 
         btnLimpiar.setOnClickListener {
@@ -141,6 +154,8 @@ class AlumnoFragment : Fragment() {
             // limpiar imágenes
             imgAlumno.setImageResource(R.drawable.outline_alumnos)
             imgQR.setImageResource(R.drawable.qr_code)
+
+            matriculaCargada = null
 
             Toast.makeText(context, "Formulario limpio", Toast.LENGTH_SHORT).show()
         }
@@ -201,6 +216,8 @@ class AlumnoFragment : Fragment() {
 
                 imgQR.setImageBitmap(bitmap)
 
+                matriculaCargada = alumno.matricula
+
                 Toast.makeText(
                     requireContext(),
                     "Alumno encontrado",
@@ -233,8 +250,6 @@ class AlumnoFragment : Fragment() {
     }
 
     private fun infoFromInicio(){
-        //obtener el objeto de alumno del inicioFragment
-        //validar el envio de manera seriezable
         val alumno = if(Build.VERSION.SDK_INT>=
             Build.VERSION_CODES.TIRAMISU){
             arguments?.getSerializable("miAlumno", Alumno::class.java)
@@ -242,13 +257,10 @@ class AlumnoFragment : Fragment() {
             @Suppress("DEPRECATION")
             arguments?.getSerializable("miAlumno") as? Alumno
         }
-        //Asignar la info a las textview de cada atributo de la clase
         alumno?.let{
             edtMatricula.setText(alumno.matricula)
             edtNombre.setText(alumno.nombre)
             edtDomicilio.setText(alumno.domicilio)
-            //envia el nombre de la especialidad , sacar la posicion
-            //para posicionar al spinner
             val posicion = (spnEspecialidad.adapter as
                     ArrayAdapter<String>).getPosition(alumno.especialidad)
             if(posicion!=-1){
@@ -268,6 +280,9 @@ class AlumnoFragment : Fragment() {
             val barcode = BarcodeEncoder()
             val bitmap = barcode.encodeBitmap(jsonString,BarcodeFormat.QR_CODE, 1000, 1000)
             imgQR.setImageBitmap(bitmap)
+
+            val alumnoEnBD = db.buscarAlumno(alumno.matricula)
+            matriculaCargada = if (alumnoEnBD.id > 0) alumnoEnBD.matricula else null
         }
     }
 
