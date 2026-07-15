@@ -68,12 +68,51 @@ class DbAdapter(
         listener?.onClick(p0)
     }
 
-    override fun getFilter(): Filter? {
-        TODO("Not yet implemented")
+    override fun getFilter(): Filter {
+        return object : Filter(){
+            override fun performFiltering(p0: CharSequence?): FilterResults? {
+                println("texto a buscar $p0 ")
+
+                val resultados = FilterResults()
+                if(p0.isNullOrEmpty()){
+                    resultados.values = ArrayList(listaAlumCompleta)
+                    resultados.count = listaAlumCompleta.size
+                } else{
+                    val query = p0.toString().lowercase().trim()
+                    val listaFiltrada= ArrayList<Alumno>()
+
+                    for(alumno in listaAlumCompleta){
+                        if(alumno.nombre.lowercase().contains(query) ||
+                            alumno.matricula.lowercase().contains(query) ||
+                            alumno.especialidad.lowercase().contains(query)){
+                            listaFiltrada.add(alumno)
+                        }
+                    }
+                    resultados.values = listaFiltrada
+                    resultados.count = listaFiltrada.size
+                }
+                return resultados
+            }
+
+            override fun publishResults(
+                p0: CharSequence?,
+                p1: FilterResults?
+            ) {
+                if(p0!=null && p1?.values !=null){
+                    listAlumno = p1?.values as kotlin.collections.ArrayList<Alumno>
+                    notifyDataSetChanged()
+                }
+
+            }
+        }
     }
 
     fun getAlumno(pos: Int): Alumno {
         return listAlumno[pos]
+    }
+
+    fun setOnClickListener(listener: View.OnClickListener){
+        this.listener = listener
     }
 
     fun actualizarLista(lista: ArrayList<Alumno>) {
