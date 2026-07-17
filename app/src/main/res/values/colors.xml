@@ -10,4 +10,7 @@
     <color name="fondoContenedor">#03A9F4</color>yy
 
     <color name="blue">#00185F</color>
+
+    <color name="colorSwipeLista">#FFA000</color>   <!-- naranja -->
+    <color name="colorSwipeBD">#D32F2F</color>      <!-- rojo -->
 </resources>

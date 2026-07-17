@@ -1,13 +1,17 @@
 package com.example.appunidad02
 
+import android.app.AlertDialog
+import android.graphics.Canvas
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.SearchView
 import android.widget.Toast
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.appunidad02.ADO.Alumno
@@ -58,6 +62,99 @@ class ListaFragment : Fragment() {
         rcvLista.adapter = adapter
 
         cargarAlumnos()
+        configurarSwipeEliminar()
+    }
+
+    private fun configurarSwipeEliminar() {
+        val callback = object : ItemTouchHelper.SimpleCallback(
+            0,
+            ItemTouchHelper.LEFT
+        ) {
+            override fun onMove(
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                target: RecyclerView.ViewHolder
+            ): Boolean = false
+
+            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
+                val pos = viewHolder.adapterPosition
+                if (pos == RecyclerView.NO_POSITION) return
+
+                val alumno = adapter.getAlumno(pos)
+
+                AlertDialog.Builder(requireContext())
+                    .setTitle("Eliminar alumno")
+                    .setMessage("¿Seguro que deseas eliminar a ${alumno.nombre}?")
+                    .setCancelable(false)
+                    .setPositiveButton("Eliminar") { dialog, _ ->
+                        val filasEliminadas = db.eliminarAlumno(alumno)
+
+                        if (filasEliminadas > 0) {
+                            adapter.eliminarPosicion(pos)
+                            Toast.makeText(
+                                requireContext(),
+                                "Se eliminó a ${alumno.nombre}",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        } else {
+                            // Si algo falló en la BD, se restaura el item visualmente
+                            adapter.notifyItemChanged(pos)
+                            Toast.makeText(
+                                requireContext(),
+                                "No se pudo eliminar el registro",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                        dialog.dismiss()
+                    }
+                    .setNegativeButton("Cancelar") { dialog, _ ->
+                        // El usuario canceló: se regresa el item a su lugar visualmente
+                        adapter.notifyItemChanged(pos)
+                        dialog.dismiss()
+                    }
+                    .show()
+            }
+
+            override fun onChildDraw(
+                c: Canvas,
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                dX: Float,
+                dY: Float,
+                actionState: Int,
+                isCurrentlyActive: Boolean
+            ) {
+                val itemView = viewHolder.itemView
+
+                // Fondo rojo que aparece detrás del item al deslizar
+                val fondo = ColorDrawable(
+                    ContextCompat.getColor(requireContext(), R.color.colorSwipeBD)
+                )
+                fondo.setBounds(
+                    itemView.right + dX.toInt(),
+                    itemView.top,
+                    itemView.right,
+                    itemView.bottom
+                )
+                fondo.draw(c)
+
+                // Ícono de basura alineado a la derecha
+                val icono = ContextCompat.getDrawable(requireContext(), R.drawable.ic_delete)
+                icono?.let {
+                    val margen = (itemView.height - it.intrinsicHeight) / 2
+                    val iconTop = itemView.top + margen
+                    val iconBottom = iconTop + it.intrinsicHeight
+                    val iconRight = itemView.right - margen
+                    val iconLeft = iconRight - it.intrinsicWidth
+                    it.setBounds(iconLeft, iconTop, iconRight, iconBottom)
+                    it.draw(c)
+                }
+
+                super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive)
+            }
+        }
+
+        ItemTouchHelper(callback).attachToRecyclerView(rcvLista)
     }
 
     private fun cargarAlumnos() {

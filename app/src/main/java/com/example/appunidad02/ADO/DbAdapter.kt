@@ -120,4 +120,14 @@ class DbAdapter(
         listaAlumCompleta = ArrayList(lista)
         notifyDataSetChanged()
     }
+
+    // Elimina el alumno de la posición indicada (lista visible + lista completa del filtro)
+    // y devuelve el objeto eliminado, para poder borrarlo también de la base de datos.
+    fun eliminarPosicion(pos: Int): Alumno {
+        val alumno = listAlumno[pos]
+        listAlumno.removeAt(pos)
+        listaAlumCompleta.remove(alumno)
+        notifyItemRemoved(pos)
+        return alumno
+    }
 }

@@ -127,7 +127,7 @@ class AlumnoFragment : Fragment() {
 
                 Toast.makeText(
                     requireContext(),
-                    "Se actualizo la informacion del alumno con el ID $id",
+                    "Se actualizo la informacion del alumno.",
                     Toast.LENGTH_SHORT
                 ).show()
 
