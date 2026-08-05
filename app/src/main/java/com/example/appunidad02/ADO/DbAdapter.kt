@@ -1,6 +1,7 @@
 package com.example.appunidad02
 
 import android.content.Context
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -46,6 +47,11 @@ class DbAdapter(
         p0.txtNombre.text = alumno.nombre
         p0.txtDomicilio.text = alumno.domicilio
         p0.txtmatricula.text = alumno.matricula
+
+        p0.txtmatricula.setTextColor(
+            if(alumno.status==1)Color.GREEN else Color.BLACK
+        )
+
         p0.txtEspecialidad.text = alumno.especialidad
 
         if (!alumno.foto.isNullOrEmpty()) {

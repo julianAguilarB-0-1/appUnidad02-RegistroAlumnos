@@ -168,4 +168,17 @@ class AlumnoDB(private val context: Context){
         dbHelper.close()
     }
 
+    public fun cambiarStatus(id : Long): Int{
+        val value = ContentValues()
+        value.put(DefinirTabla.Alumno.STATUS,1)
+        openDataBase()
+
+        return db.update(DefinirTabla.Alumno.TABLA,value,
+            "${DefinirTabla.Alumno.ID}=id",null)
+    }
+
+    public fun borrarTodos():Int{
+        return db.delete(DefinirTabla.Alumno.TABLA,null,null)
+    }
+
 }
