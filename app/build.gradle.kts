@@ -58,4 +58,12 @@ dependencies {
 // para generar qr
     implementation("com.journeyapps:zxing-android-embedded:4.3.0")
 //realizar la imagen
+
+    //
+    implementation("com.squareup.retrofit2:retrofit:2.11.0") //realizar peticiones API
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")// regresa el valor de la peticion JSON
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+    implementation("androidx.work:work-runtime-ktx:2.10.3") // genera un proceso
+
+
 }
